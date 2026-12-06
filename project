@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title id="docTitle">مزرعة العود المستدامة — لعبة تعليمية</title>
+<style>
+:root{
+  --sand:#fdf6ec; --ink:#1f2f2b; --muted:#6a7a75;
+  --green:#0f766e; --green-d:#0b544e; --amber:#b45309; --sky:#0369a1; --violet:#7c3aed;
+  --card:#ffffff; --line:#ecdfc9;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(1100px 480px at 95% -10%, #e6f5ef 0%, transparent 62%),
+    radial-gradient(900px 420px at 5% 108%, #faeacf 0%, transparent 62%),
+    var(--sand);
+  padding:16px 14px 44px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto}
+
+/* ---------- header ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;
+  background:linear-gradient(145deg,#0f766e,#0b544e);box-shadow:0 8px 18px rgba(15,118,110,.30)
+}
+.brand h1{font-size:1.28rem;margin:0;letter-spacing:.2px}
+.brand p{margin:2px 0 0;font-size:.82rem;color:var(--muted)}
+.topright{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.chip{
+  display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green-d);
+  font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;
+}
+.progress{font-size:.85rem;color:var(--muted);font-weight:700;background:#fff;
+  border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+.langswitch{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.langswitch button{
+  border:0;background:transparent;font-family:inherit;font-weight:800;font-size:.78rem;
+  color:#6a7a75;padding:6px 13px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s
+}
+.langswitch button:hover{color:var(--green-d)}
+.langswitch button.active{background:linear-gradient(145deg,#12857b,#0b544e);color:#fff;
+  box-shadow:0 3px 9px rgba(15,118,110,.30)}
+
+/* ---------- meters ---------- */
+.meters{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px;
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;
+  box-shadow:0 6px 18px rgba(32,48,44,.05)
+}
+.meter .mtop{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:700;gap:6px}
+.meter .mtop b{font-size:.95rem;color:var(--green-d)}
+.bar{height:11px;border-radius:999px;background:#efe6d6;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.meter.pulse{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+/* ---------- farm scene ---------- */
+.farm{
+  margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:10px;box-shadow:0 8px 22px rgba(32,48,44,.06)
+}
+.farm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 6px 9px;flex-wrap:wrap}
+.farm-head strong{font-size:.83rem;color:var(--green-d)}
+.soilchip{font-size:.76rem;font-weight:800;padding:4px 12px;border-radius:999px;
+  background:#f1f0ea;color:#5b6a65;transition:background .5s,color .5s}
+.farm svg{display:block;width:100%;height:auto;border-radius:14px}
+.tree{transform-box:fill-box;transform-origin:50% 100%;
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+.tcan{transition:fill 1.1s ease,opacity .7s ease}
+.bare{transition:opacity .7s ease}
+.trunk,.branch{transition:fill 1.1s ease,stroke 1.1s ease}
+.tuft{transition:stroke 1.1s ease}
+#fauna,#cracks,#sun{transition:opacity 1s ease}
+
+/* ---------- card ---------- */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;
+  box-shadow:0 14px 34px rgba(32,48,44,.08)
+}
+.scene-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.scene-head h2{margin:0;font-size:1.15rem}
+.story{margin:10px 0 18px;line-height:1.9;color:#33443f;font-size:1rem}
+
+/* ---------- options ---------- */
+.options{display:grid;gap:11px}
+.opt{
+  display:flex;align-items:flex-start;gap:13px;text-align:start;cursor:pointer;
+  background:linear-gradient(180deg,#fffdf8,#fdf7ec);border:1.6px solid var(--line);
+  border-radius:16px;padding:14px 16px;font-family:inherit;color:inherit;
+  transition:transform .12s ease,border-color .15s,box-shadow .15s;
+}
+.opt:hover:not(:disabled){border-color:#c8b48c;transform:translateY(-2px);box-shadow:0 10px 20px rgba(180,83,9,.12)}
+.opt:disabled{cursor:default}
+.opt-icon{font-size:1.7rem;line-height:1}
+.opt-body{display:flex;flex-direction:column;gap:3px}
+.opt-body b{font-size:.99rem}
+.opt-body small{color:var(--muted);font-size:.83rem;line-height:1.6}
+.opt.chosen{border-color:var(--green);background:linear-gradient(180deg,#f0fbf6,#e6f7ef);box-shadow:0 0 0 3px rgba(15,118,110,.13)}
+.opt.dim{opacity:.42}
+
+/* ---------- feedback ---------- */
+.fb{margin-top:18px;border-top:2px dashed var(--line);padding-top:16px;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fb-deltas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.delta{font-size:.79rem;font-weight:700;padding:5px 11px;border-radius:999px;background:#f1f0ea;color:#5b6a65}
+.delta.up{background:#e6f7ef;color:#0b6b52}
+.delta.down{background:#fdeaea;color:#a8261e}
+.fb-text{margin:0 0 16px;line-height:1.95;font-size:.95rem;color:#2f423c;
+  background:#fbf8f1;border-inline-start:4px solid #e0c9a1;border-radius:10px;padding:12px 14px}
+
+/* ---------- buttons ---------- */
+.btn{font-family:inherit;font-weight:800;font-size:.95rem;border:0;cursor:pointer;
+  padding:12px 26px;border-radius:14px;transition:transform .12s,box-shadow .15s}
+.btn.primary{background:linear-gradient(145deg,#12857b,#0b544e);color:#fff;box-shadow:0 10px 22px rgba(15,118,110,.28)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(15,118,110,.34)}
+.btn.ghost{background:#fff;border:1.6px solid var(--line);color:var(--green-d)}
+html[dir="rtl"] .arw{display:inline-block;transform:scaleX(-1)}
+
+/* ---------- intro / result ---------- */
+.big-emoji{font-size:2.6rem;letter-spacing:6px;text-align:center;margin-bottom:8px}
+.card h2.title{text-align:center;font-size:1.5rem;margin:0 0 10px}
+.lede{line-height:2;color:#344641;font-size:.98rem;margin:0 0 16px}
+.goals{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px}
+.goals li{display:flex;gap:10px;background:#fbf8f1;border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px;font-size:.9rem;line-height:1.6}
+.center{text-align:center}
+
+.score-ring{
+  width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;
+  background:conic-gradient(#0f766e var(--p), #eee6d6 0);position:relative
+}
+.score-ring::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#fff;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.04)}
+.score-ring span{position:relative;z-index:1;font-size:2rem;font-weight:900;color:var(--green-d);line-height:1}
+.score-ring small{position:relative;z-index:1;display:block;text-align:center;font-size:.7rem;color:var(--muted);font-weight:700}
+.stars{font-size:1.4rem;letter-spacing:4px;text-align:center;margin:6px 0 4px}
+.total-line{text-align:center;color:#6a7a75;font-size:.85rem;margin:0 0 6px}
+.verdict{background:linear-gradient(180deg,#f0fbf6,#eefaf4);border:1.5px solid #cfeee1;
+  border-radius:16px;padding:16px 18px;margin:14px 0 20px}
+.verdict h3{margin:0 0 8px;font-size:1.05rem}
+.verdict p{margin:0;line-height:1.9;font-size:.93rem;color:#2f423c}
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 20px}
+.badge{display:flex;align-items:center;gap:11px;border:1.5px solid var(--line);border-radius:14px;
+  padding:11px 13px;background:#fbfaf6;font-size:.86rem;font-weight:700;color:#7d8a85}
+.badge.on{background:linear-gradient(145deg,#fff8e8,#fdf1d8);border-color:#eac98a;color:#8a5a09;
+  box-shadow:0 6px 14px rgba(180,83,9,.12)}
+.badge .bi{font-size:1.3rem}
+.badge small{display:block;font-weight:600;color:#93a09b;font-size:.72rem;margin-top:2px}
+.badge.on small{color:#a97c34}
+h4.section{font-size:.95rem;margin:0 0 10px;color:var(--green-d)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;inset-inline:0;bottom:22px;display:flex;justify-content:center;pointer-events:none;z-index:50}
+.toast .inner{
+  background:linear-gradient(145deg,#b45309,#8a3f06);color:#fff;font-weight:800;font-size:.9rem;
+  padding:12px 22px;border-radius:999px;box-shadow:0 12px 26px rgba(140,63,6,.35);
+  opacity:0;transform:translateY(14px);transition:.35s ease
+}
+.toast.show .inner{opacity:1;transform:none}
+
+.foot{text-align:center;color:#98a49f;font-size:.75rem;margin-top:20px}
+@media(max-width:680px){
+  .meters{grid-template-columns:repeat(2,1fr)}
+  .badges{grid-template-columns:1fr}
+  .card{padding:18px}
+  .brand h1{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🌱</div>
+      <div>
+        <h1 id="brandTitle">مزرعة العود المستدامة</h1>
+        <p id="brandTag">ازرع العود، واحمِ الطبيعة 🌱🪵🦋</p>
+      </div>
+    </div>
+    <div class="topright">
+      <div class="langswitch" role="group" aria-label="Language / اللغة">
+        <button type="button" data-lang="ar" id="btnAr">العربية</button>
+        <button type="button" data-lang="en" id="btnEn">English</button>
+      </div>
+      <div class="progress" id="stepLabel">—</div>
+    </div>
+  </header>
+
+  <section class="meters" id="meters"></section>
+
+  <section class="farm" id="farm">
+    <div class="farm-head" id="farmHead"></div>
+    <div id="farmSvg"></div>
+  </section>
+
+  <main id="stage"></main>
+  <div class="foot" id="foot"></div>
+</div>
+<div class="toast" id="toast"><div class="inner" id="toastInner"></div></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   مزرعة العود المستدامة / The Sustainable Oud Farm
+   Bilingual educational game — single file, AR ⇄ EN toggle
+   ===================================================================== */
+
+/* ---------------- 1. STRINGS ---------------- */
+var I18N = {
+  ar: {
+    docTitle:"مزرعة العود المستدامة — لعبة تعليمية",
+    brandTitle:"مزرعة العود المستدامة",
+    brandTag:"ازرع العود، واحمِ الطبيعة 🌱🪵🦋",
+    stepStart:"البداية",
+    stepResult:"النتيجة النهائية",
+    station:"المحطة {n} من {t}",
+    chipDecision:"قرار مزرعة",
+    chipSurprise:"بطاقة مفاجئة 🎲",
+    start:"ابدأ اللعب ▶",
+    next:"التالي",
+    playAgain:"العب مرة أخرى 🔄",
+    farmHead:"🌾 مزرعتك الآن — الأشجار تنمو وتتلوّن حسب صحة التربة",
+    soilChip:"🧪 صحة التربة: {v} / 100 — {label}",
+    badgeToast:"🏅 حصلتَ على شارة: {name}!",
+    introTitle:"مرحبًا يا مزارع!",
+    introLede:"ورثتَ قطعة أرض، وحلمك أن تنتج أجود أنواع العود… لكن الأرض لا تعطي شيئًا مجانًا. في هذه اللعبة ستتخذ <b>ثمانية قرارات</b>، وكل قرار يغيّر خمسة مؤشرات — وستشاهد مزرعتك في الأعلى تنمو وتتلوّن أمام عينيك:",
+    goalProd:"<b>إنتاج العود</b> — كم عودًا تنتج مزرعتك؟",
+    goalBio:"<b>التنوع البيولوجي</b> — هل تعيش الكائنات في مزرعتك؟",
+    goalWater:"<b>كفاءة المياه</b> — هل تستخدم الماء بحكمة؟",
+    goalProfit:"<b>الأرباح</b> — هل مزرعتك تكسب فعلًا؟",
+    goalSoil:"<b>صحة التربة</b> — هل التربة حيّة؟ (تتبع التنوع والماء، وتُلوّن أشجارك)",
+    introLede2:"انتبه: القرار الذي يزيد الأرباح قد يضرّ البيئة… ومهمتك أن تجد <b>التوازن</b>. واضغط بسرعة عند ظهور البطاقات المفاجئة!",
+    outOf:"من ١٠٠",
+    total:"مجموع النقاط: {n} من ٥٠٠",
+    adviceTitle:"🛠️ نصيحة المزرعة القادمة",
+    badgesTitle:"🏅 شاراتك",
+    learnedTitle:"🎓 ماذا تعلمتَ في هذه الجولة؟",
+    earned:"تم الحصول عليها ✓",
+    meters:[
+      {key:"prod",   icon:"🪵", name:"إنتاج العود",      color:"#b45309"},
+      {key:"bio",    icon:"🦋", name:"التنوع البيولوجي", color:"#0f766e"},
+      {key:"water",  icon:"💧", name:"كفاءة المياه",     color:"#0369a1"},
+      {key:"profit", icon:"💰", name:"الأرباح",           color:"#7c3aed"},
+      {key:"soil",   icon:"🧪", name:"صحة التربة",       color:"#8a5a2b"}
+    ],
+    badges:[
+      {id:"bio",     icon:"🦋", name:"حامي التنوع البيولوجي", hint:"تنوع حيوي ٧٨+"},
+      {id:"water",   icon:"💧", name:"مزارع المياه الذكي",     hint:"كفاءة مياه ٧٥+"},
+      {id:"sustain", icon:"🌍", name:"بطل الزراعة المستدامة",   hint:"بيئة ٧٠+ ومياه ٧٠+ وإنتاج ٥٥+"},
+      {id:"pro",     icon:"🪵", name:"خبير العود",             hint:"إنتاج ٧٥+"},
+      {id:"soil",    icon:"🧪", name:"طبيب التربة",            hint:"صحة تربة ٨٥+"}
+    ],
+    bands:["تربة ميتة","تربة متعبة","تربة متوسطة","تربة صحية","تربة خصبة"],
+    levels:[
+      { icon:"🗺️", title:"المستوى ١ — اختيار موقع المزرعة",
+        story:"ورثتَ قطعة أرض في سفوح الجبال، وحلمك أن تنتج أجود أنواع العود. لكن الأرض أنواع… أين ستزرع؟",
+        options:[
+          { icon:"🌳", name:"غابة طبيعية قائمة", desc:"فيها أشجار عود برية قديمة — إنتاج سريع بلا تكاليف تأسيس",
+            fb:"قطع الغابة يعطيك عودًا سريعًا، لكنك تهدم موطنًا كاملًا: طيور، حشرات، تربة، وظل. المزارع الذكي لا يبني نجاحه على تدمير غابة قائمة، والغابات الطبيعية لا تعود كما كانت." },
+          { icon:"🌾", name:"أرض زراعية مهجورة", desc:"سبق استخدامها ثم تُركت — تحتاج تنظيفًا متوسطًا",
+            fb:"خيار متوازن: لم تُدمِّر غابة، ولم تخسر مالًا كثيرًا. الأرض المهجورة تحتاج تنظيفًا، لكنها تحتفظ ببعض الحياة في تربتها." },
+          { icon:"🪨", name:"أرض متدهورة تحتاج تأهيلًا", desc:"تربة قاسية ومُتعبة — إنتاجها بطيء في البداية",
+            fb:"القرار الأصعب والأنبل: تأهيل أرض متدهورة يعيد الحياة إلى التربة والكائنات، ويمنحك أعلى نقاط تنوع حيوي. لكنه يستهلك وقتًا ومالًا في البداية — هذا هو الاستثمار البيئي الحقيقي." }
+        ] },
+      { icon:"🌱", title:"المستوى ٢ — زراعة الشتلات",
+        story:"وصلت شتلات العود. عندك مساحة كافية. كيف ستزرع؟",
+        options:[
+          { icon:"🪵", name:"العود فقط، صفوفًا متلاصقة", desc:"أسهل في الحساب والحصاد — كل الأرض للعود",
+            fb:"زراعة نوع واحد تُسمّى «زراعة أحادية». حساباتها سهلة، لكنها تُجهد التربة، وتجعل الآفات تنتشر بسرعة، وتقلّل الملقِّحات التي تحتاج أزهارًا متنوعة." },
+          { icon:"🌳", name:"العود + أشجار ظل + نباتات مزهرة ومحلية", desc:"مزرعة متنوعة تشبه الغابة الطبيعية الصغيرة",
+            fb:"الظل يقلّل تبخّر الماء، والأزهار تجلب النحل والفراشات، والنباتات المحلية تُثبّت التربة وتجذب أعداء الآفات الطبيعية. هذا هو أساس المزرعة المستدامة — تنوّع يعني صحة." }
+        ] },
+      { icon:"🐛", title:"المستوى ٣ — هجوم الحشرات",
+        story:"في أحد الصباحات وجدتَ أوراق الشتلات تتآكل بسرعة. الحشرة تنتشر… ماذا تفعل؟",
+        options:[
+          { icon:"🧪", name:"مبيد كيميائي قوي وشامل", desc:"نتيجة سريعة جدًا… لكنه لا يفرّق بين صديق وعدو",
+            fb:"المبيد الشامل يقتل الحشرة الضارة ومعه النحل والفراشات والحشرات النافعة، وقد يتسرّب إلى الماء والتربة ويصل إلى الإنسان. الحل السريع اليوم قد يصنع مشكلة أكبر غدًا." },
+          { icon:"🐦", name:"مكافحة حيوية: طيور وفخاخ فرمونية", desc:"نستخدم أعداء الطبيعة بدل السموم",
+            fb:"المكافحة الحيوية: طيور وأبو منطق وحشرات نافعة وفخاخ فرمونية. أبطأ قليلًا وأكثر تكلفة، لكنها تحفظ التوازن ولا تترك سمومًا — وهذه طريقة الحصول على شارة «المزارع الأخضر»." }
+        ] },
+      { icon:"💧", title:"المستوى ٤ — إدارة المياه",
+        story:"في عُمان، الماء أغلى من الذهب. المزرعة تحتاج ريّاً ذكيًا. أي نظام تختار؟",
+        options:[
+          { icon:"🌊", name:"الري بالغمر (تقليدي)", desc:"فتح الماء لينتشر في الأرض — رخيص التركيب",
+            fb:"الري بالغمر يهدر الماء بالتبخّر والتسرّب، وقد يغسل التربة ويُغرق الجذور. رخيص في البداية، ومكلف جدًا على المدى الطويل." },
+          { icon:"💧", name:"الري بالتنقيط", desc:"قطرات تصل مباشرة إلى جذور كل شجرة",
+            fb:"الري بالتنقيط يوصل الماء مباشرة إلى الجذور، ويوفّر عادةً بين ٥٠٪ و٧٠٪ من الماء مقارنةً بالري بالغمر، ويقلّل الأعشاب الضارة. تكلفة التركيب أعلى قليلًا، لكن الوفر يعوّضها سريعًا — وهذا هو أهم قرار مائي في اللعبة." }
+        ] },
+      { icon:"🪓", title:"المستوى ٥ — الحصاد",
+        story:"مرّت سنوات… أشجارك كبرت. تاجر ينتظر خارج المزرعة. كيف ستحصد؟",
+        options:[
+          { icon:"🪓", name:"قطع كل الأشجار وبيعها", desc:"مال كثير الآن… وأرض فارغة غدًا",
+            fb:"قطع كل شيء = ربح سريع ثم أرض فارغة. لن يبقى لك محصول العام القادم، وستحتاج سنوات لتعود. القطع الجائر هو السبب الأول في تراجع أشجار العود البرية في الطبيعة." },
+          { icon:"✂️", name:"حصاد مستدام + إعادة زراعة", desc:"تأخذ الأجزاء المتصبغة فقط وتُبقي الشجرة حيّة",
+            fb:"معلومة مهمة: العود ليس خشب الشجرة العادي! العود راتنج (مادة عطرية) يتكوّن داخل الشجرة عندما تُجرَح أو تُصاب بفطر، فتتخذه الشجرة درعًا لها. لذلك الحصاد الصحيح = تجريح أو تلقيح جزئي، ثم أخذ الأجزاء المتصبغة فقط، مع إبقاء الشجرة حيّة وزراعة شتلات جديدة كل عام. الشجرة تبقى… والمزرعة تستمر." }
+        ] }
+    ],
+    surprises:[
+      { icon:"🌧️", title:"بطاقة مفاجئة — أمطار غزيرة",
+        story:"هطلت أمطار قوية غير متوقعة، والماء يتجمّع حول جذور الشتلات.",
+        options:[
+          { icon:"⛏️", name:"حفر قنوات تصريف فورًا", desc:"تكلفة صغيرة الآن",
+            fb:"التصريف يحمي الجذور من التعفّق ويحفظ التربة. تكلفة صغيرة اليوم أرخص من خسارة كبيرة غدًا." },
+          { icon:"🚫", name:"لا شيء… ستجفّ الأرض وحدها", desc:"نوفّر المال والجهد",
+            fb:"الماء الراكد يخنق الجذور ويسبّب أمراضًا فطرية. في الزراعة، الانتظار ليس دائمًا قرارًا مجانيًا." }
+        ] },
+      { icon:"🦋", title:"بطاقة مفاجئة — ملقِّحات جديدة",
+        story:"لاحظتَ فراشات ونحلًا جديدًا يزور المزرعة.",
+        options:[
+          { icon:"🌸", name:"ترك مساحات نباتات مزهرة بين الصفوف", desc:"ممرات للحياة",
+            fb:"الملقِّحات تزيد عقد الأزهار وكمية البذور، وترك ممرات مزهرة يغذّيها ويجعلها تبقى في مزرعتك." },
+          { icon:"🧴", name:"رشّ سريع للتخلّص من كل الحشرات", desc:"حشرات كثيرة حول الأشجار",
+            fb:"معظم الحشرات ليست آفات! القضاء عليها كلها يوقف التلقيح ويُضعف المحصول. انظر أولًا: هل هي تأكل الشجرة أم تزورها؟" }
+        ] },
+      { icon:"🔥", title:"بطاقة مفاجئة — موجة جفاف",
+        story:"توقّف المطر أسابيع، والتربة تتشقّق.",
+        options:[
+          { icon:"🍂", name:"تغطية التربة بالمهاد وتقليل الري", desc:"حفظ الرطوبة بحكمة",
+            fb:"المهاد (أوراق جافة أو قش) يقلّل التبخّر ويحفظ رطوبة التربة ويحمي الكائنات الدقيقة. حكمة مزارعين قديمة تعمل حتى اليوم." },
+          { icon:"💦", name:"مضاعفة كميات الري", desc:"الماء أكثر = نمو أكثر؟",
+            fb:"مضاعفة الماء لا تحلّ الجفاف، بل تستنزف المصدر وتغسل العناصر الغذائية من التربة وتُغرق الجذور." }
+        ] },
+      { icon:"🌿", title:"بطاقة مفاجئة — نبات محلي نادر",
+        story:"اكتشفتَ نباتًا محليًا نادرًا ينمو بين صفوف العود.",
+        options:[
+          { icon:"🛡️", name:"حمايته وتسجيله", desc:"قد يكون مهمًا للعلم",
+            fb:"النباتات المحلية جزء من هوية المكان، وتجلب حشرات نافعة وتقوّي التربة. قد يكون نباتك هذا اكتشافًا يستحق التسجيل." },
+          { icon:"🚜", name:"إزالته لتوسيع المزرعة", desc:"مساحة إضافية",
+            fb:"خسارة نبات نادر خسارة دائمة، لا تعوّضها مساحة إضافية. التنوع لا يمكن شراؤه لاحقًا." }
+        ] },
+      { icon:"🐦", title:"بطاقة مفاجئة — عائلة طيور",
+        story:"طيور تريد بناء عشّها في مزرعتك.",
+        options:[
+          { icon:"🏠", name:"تركيب صناديق تعشيش", desc:"جيران مجانيون للحراسة",
+            fb:"الطيور تأكل الحشرات «مجانًا» وتضيف تنوعًا وصوتًا للحياة في المزرعة. أفضل حرس لمزرعتك يعمل بلا راتب." },
+          { icon:"🙅", name:"طردها", desc:"حفاظًا على النظافة",
+            fb:"بلا طيور، تزداد الحشرات الضارة، وستضطر لشراء مبيدات. الطبيعة كانت تعمل لصالحك!" }
+        ] },
+      { icon:"⚖️", title:"بطاقة مفاجئة — عرض تاجر",
+        story:"تاجر يعرض شراء كمية كبيرة جدًا وبسرعة، بشرط القطع فورًا.",
+        options:[
+          { icon:"✅", name:"أوافق… المال مهم", desc:"فرصة لن تتكرر",
+            fb:"البيع السريع بكميات كبيرة يدفعك للاستعجال في القطع والإفراط في الري. احذر: العود الجيد يحتاج وقتًا، والسمعة تُبنى بالصبر." },
+          { icon:"🧾", name:"أرفض وأبيع بكميات معتمدة", desc:"سعر العود المستدام أعلى",
+            fb:"العود المستدام يُباع بعلامة «مستدام» وبسعر أعلى، ويحفظ سمعتك. الصبر هنا قرار تجاري ذكي، لا عاطفي." }
+        ] }
+    ],
+    verdicts:{
+      balanced:{ t:"🏆 مزرعة متوازنة بامتياز",
+        d:"أنجحتَ في أصعب مهمة: عودٌ جيد، وتربة حيّة، وبيئة سليمة، وماء محفوظ، وربح مستمر. انظر إلى المزرعة في الأعلى — أشجار كثيفة خضراء وتربة داكنة خصبة. هذه هي الزراعة التي تحفظ الأرض للأجيال القادمة." },
+      deadSoil:{ t:"🧪 تربة ميتة… والأشجار تشهد",
+        d:"انظر إلى مزرعتك: أشجار قليلة، أوراق صفراء أو عارية، أرض متشققة. التربة ليست مجرد «مكان» للزراعة، بل كائن حي فيه ملايين الكائنات الدقيقة تحلّل المواد وتغذّي الجذور. عندما تُجرَح التربة، تتأخر النتائج سنوات." },
+      prodHighBioLow:{ t:"💰 إنتاج عالٍ… وبيئة مُتعبة",
+        d:"مزرعتك تنتج كثيرًا الآن، لكنك استهلكتَ رأس المال الطبيعي: التربة والتنوع والملقحات. الإنتاج الذي يقتل الأرض يتوقف يومًا ما — أضف التنوّع والمكافحة الحيوية." },
+      bioHighProdLow:{ t:"🦋 بيئة سليمة… وإنتاج ضعيف",
+        d:"حميتَ الطبيعة بامتياز، لكن المزارع يحتاج أن يكسب أيضًا. التنويع الذكي والري بالتنقيط والتسويق «المستدام» يرفعان الربح دون خسارة البيئة." },
+      thirsty:{ t:"💧 تحذير: مزرعتك عطشى",
+        d:"أهدرتَ الكثير من الماء. في بلد كعُمان، كل قطرة تُحسب. الري بالتنقيط والمهاد يوفّران بين ٥٠٪ و٧٠٪ من الماء، وهذا يغيّر كل شيء." },
+      lowProfit:{ t:"⚖️ أرباح ضعيفة… لكن الأرض بخير",
+        d:"حافظتَ على البيئة، لكن الحساب المالي متعب. حلّل التكاليف: الري بالتنقيط يوفّر ماءً وكهرباء، والعود المستدام يُباع بسعر أعلى." },
+      default:{ t:"🌱 مزرعة واعدة تحتاج صقلًا",
+        d:"قراراتك متوازنة لكنها ليست حاسمة. جرّب مرة أخرى: التنويع، والمكافحة الحيوية، والري بالتنقيط، والحصاد الجزئي مع إعادة الزراعة." }
+    },
+    advice:{
+      prod:"إنتاجك ضعيف: جرّب التنويع الذكي وتجنّب القطع الكامل، فالشجرة الحيّة تنتج أكثر على المدى الطويل.",
+      bio:"تنوعك الحيوي منخفض: أضف أشجار ظل ونباتات مزهرة، واستخدم المكافحة الحيوية بدل المبيدات الشاملة.",
+      water:"مياهك تُهدر: الري بالتنقيط والمهاد أهم قرارين يمكنك تصحيحهما فورًا.",
+      profit:"أرباحك منخفضة: العود المستدام يُباع بسعر أعلى — فكّر في الجودة والعلامة، لا في الكمية فقط.",
+      soil:"تربتك متعبة: التنويع والمكافحة الحيوية والري بالتنقيط والمهاد هي ما يعيد الحياة إلى التربة، وبلا تربة حيّة لا يوجد عود أصلًا."
+    },
+    outcomes:[
+      "أستطيع تعريف التنوع البيولوجي وأعرف لماذا يهمّ المزرعة.",
+      "أعرف أهمية الأشجار المحلية وأشجار الظل.",
+      "أفهم الفرق بين الري بالغمر والري بالتنقيط.",
+      "أدرك أثر قراري على التربة والماء والكائنات الحية.",
+      "أستطيع الموازنة بين الربح وحماية الطبيعة.",
+      "أعرف أن العود راتنج يتكوّن بعد جرح الشجرة، لا مجرد خشب."
+    ],
+    foot:"لعبة تعليمية للفئة العمرية ٨–١٤ سنة · مستوحاة من رؤية عُمان ٢٠٤٠"
+  },
+
+  en: {
+    docTitle:"The Sustainable Oud Farm — Educational Game",
+    brandTitle:"The Sustainable Oud Farm",
+    brandTag:"Grow the oud, protect the wild 🌱🪵🦋",
+    stepStart:"Start",
+    stepResult:"Your result",
+    station:"Station {n} of {t}",
+    chipDecision:"Farm decision",
+    chipSurprise:"Surprise card 🎲",
+    start:"Start playing ▶",
+    next:"Next",
+    playAgain:"Play again 🔄",
+    farmHead:"🌾 Your farm right now — trees grow and change colour with soil health",
+    soilChip:"🧪 Soil health: {v} / 100 — {label}",
+    badgeToast:"🏅 New badge unlocked: {name}!",
+    introTitle:"Welcome, farmer!",
+    introLede:"You have inherited a patch of land, and your dream is to grow the finest oud in the world… but the land gives nothing for free. In this game you will make <b>eight decisions</b>, and every decision moves five meters — and you will watch your farm up there grow and change colour as you play:",
+    goalProd:"<b>Oud production</b> — how much oud does your farm grow?",
+    goalBio:"<b>Biodiversity</b> — do living creatures stay on your farm?",
+    goalWater:"<b>Water efficiency</b> — do you use water wisely?",
+    goalProfit:"<b>Profit</b> — does your farm actually earn?",
+    goalSoil:"<b>Soil health</b> — is the soil alive? (it follows your biodiversity and water, and colours your trees)",
+    introLede2:"Watch out: the choice that raises profit can hurt the environment… your job is to find the <b>balance</b>. And when a surprise card appears, decide fast!",
+    outOf:"out of 100",
+    total:"Total score: {n} of 500",
+    adviceTitle:"🛠️ Advice for your next farm",
+    badgesTitle:"🏅 Your badges",
+    learnedTitle:"🎓 What you learned this round",
+    earned:"Unlocked ✓",
+    meters:[
+      {key:"prod",   icon:"🪵", name:"Oud production",  color:"#b45309"},
+      {key:"bio",    icon:"🦋", name:"Biodiversity",    color:"#0f766e"},
+      {key:"water",  icon:"💧", name:"Water efficiency",color:"#0369a1"},
+      {key:"profit", icon:"💰", name:"Profit",          color:"#7c3aed"},
+      {key:"soil",   icon:"🧪", name:"Soil health",     color:"#8a5a2b"}
+    ],
+    badges:[
+      {id:"bio",     icon:"🦋", name:"Biodiversity Guardian",       hint:"Biodiversity 78+"},
+      {id:"water",   icon:"💧", name:"Smart Water Farmer",          hint:"Water efficiency 75+"},
+      {id:"sustain", icon:"🌍", name:"Sustainable Farming Champion", hint:"Environment 70+ and water 70+ and production 55+"},
+      {id:"pro",     icon:"🪵", name:"Oud Expert",                  hint:"Production 75+"},
+      {id:"soil",    icon:"🧪", name:"Soil Doctor",                 hint:"Soil health 85+"}
+    ],
+    bands:["Dead soil","Tired soil","Average soil","Healthy soil","Fertile soil"],
+    levels:[
+      { icon:"🗺️", title:"Level 1 — Choose the land",
+        story:"You inherited a plot on the mountain slopes, and your dream is to grow the finest oud. But land comes in different kinds… where will you plant?",
+        options:[
+          { icon:"🌳", name:"An old natural forest", desc:"Wild agarwood trees already there — fast income, no setup cost",
+            fb:"Cutting the forest gives you quick oud, but you knock down a whole home: birds, insects, soil and shade. A smart farmer never builds success on a forest that already exists — and a natural forest never comes back exactly as it was." },
+          { icon:"🌾", name:"Abandoned farmland", desc:"Farmed years ago, then left alone — needs some clearing",
+            fb:"A balanced choice: you didn't destroy a forest, and you didn't lose much money. Abandoned land needs clearing, but its soil still holds some life." },
+          { icon:"🪨", name:"Degraded land that needs restoring", desc:"Hard, tired soil — slow to produce at first",
+            fb:"The hardest and the noblest choice: restoring degraded land brings the soil and its creatures back to life, and earns you the most biodiversity points. But it costs time and money at the start. That is what a real environmental investment looks like." }
+        ] },
+      { icon:"🌱", title:"Level 2 — Planting the seedlings",
+        story:"Your agarwood seedlings have arrived and you have plenty of space. How will you plant them?",
+        options:[
+          { icon:"🪵", name:"Agarwood only, in tight rows", desc:"Easiest to count and to harvest — the whole field for oud",
+            fb:"Growing one single crop is called a monoculture. The maths is simple, but it drains the soil, lets pests spread fast, and leaves too few pollinators — because pollinators need a mix of flowers." },
+          { icon:"🌳", name:"Agarwood + shade trees + flowering and native plants", desc:"A mixed farm that looks like a small natural forest",
+            fb:"Shade cuts evaporation, flowers bring bees and butterflies, and native plants hold the soil together and attract the natural enemies of pests. This is the foundation of a sustainable farm: diversity means health." }
+        ] },
+      { icon:"🐛", title:"Level 3 — The insect attack",
+        story:"One morning you find the seedling leaves being eaten fast. The insects are spreading… what do you do?",
+        options:[
+          { icon:"🧪", name:"A strong all-purpose chemical pesticide", desc:"Very fast results… but it can't tell friend from foe",
+            fb:"A broad pesticide kills the pest — along with the bees, butterflies and helpful insects. It can also leak into water and soil and reach people. A quick fix today can create a bigger problem tomorrow." },
+          { icon:"🐦", name:"Biological control: birds and pheromone traps", desc:"Let nature's own hunters do the work",
+            fb:"Biological control means birds, ladybirds, helpful insects and pheromone traps. It is a little slower and costs more, but it keeps the balance and leaves no poison behind — this is how you earn the Green Farmer badge." }
+        ] },
+      { icon:"💧", title:"Level 4 — Managing water",
+        story:"In Oman, water is more precious than gold. Your farm needs smart irrigation. Which system will you choose?",
+        options:[
+          { icon:"🌊", name:"Flood irrigation (traditional)", desc:"Open the water and let it spread — cheap to install",
+            fb:"Flood irrigation loses water to evaporation and runoff, and it can wash soil away and drown the roots. Cheap at the start, very expensive in the long run." },
+          { icon:"💧", name:"Drip irrigation", desc:"Drops delivered straight to each tree's roots",
+            fb:"Drip irrigation sends water right to the roots and usually saves 50%–70% of the water compared with flood irrigation, while cutting weeds too. The setup costs a little more, but the savings pay it back quickly — this is the most important water decision in the game." }
+        ] },
+      { icon:"🪓", title:"Level 5 — The harvest",
+        story:"Years have passed… your trees are tall. A trader is waiting at the gate. How will you harvest?",
+        options:[
+          { icon:"🪓", name:"Cut down every tree and sell it all", desc:"Lots of money now… and an empty field tomorrow",
+            fb:"Cutting everything means fast money and then bare land. There will be no crop next year, and it takes years to recover. Over-cutting is the number one reason wild agarwood trees are disappearing." },
+          { icon:"✂️", name:"Sustainable harvest + replanting", desc:"Take only the resinous parts and keep the tree alive",
+            fb:"Important fact: oud is not the tree's ordinary wood! Oud is a resin that forms inside the tree when it is wounded or infected by a fungus — the tree makes it as a defence. So the right harvest is a partial wounding or inoculation, then taking only the resinous parts, keeping the tree alive and planting new seedlings every year. The tree stays… and the farm carries on." }
+        ] }
+    ],
+    surprises:[
+      { icon:"🌧️", title:"Surprise card — Heavy rain",
+        story:"Strong, unexpected rain has fallen, and water is pooling around the seedling roots.",
+        options:[
+          { icon:"⛏️", name:"Dig drainage channels right away", desc:"A small cost now",
+            fb:"Drainage protects the roots from rotting and keeps your soil in place. A small cost today is cheaper than a big loss tomorrow." },
+          { icon:"🚫", name:"Do nothing… it will dry on its own", desc:"Save the money and the effort",
+            fb:"Standing water suffocates the roots and causes fungal disease. In farming, waiting is not always a free decision." }
+        ] },
+      { icon:"🦋", title:"Surprise card — New pollinators",
+        story:"You notice new butterflies and bees visiting the farm.",
+        options:[
+          { icon:"🌸", name:"Leave strips of flowering plants between the rows", desc:"Corridors for life",
+            fb:"Pollinators increase flowering and seed set, and flowering strips feed them so they stay on your farm." },
+          { icon:"🧴", name:"Spray quickly to get rid of every insect", desc:"So many insects around the trees",
+            fb:"Most insects are not pests! Wiping them all out stops pollination and weakens your crop. Look first: are they eating the tree, or visiting it?" }
+        ] },
+      { icon:"🔥", title:"Surprise card — A drought",
+        story:"No rain for weeks, and the soil is cracking.",
+        options:[
+          { icon:"🍂", name:"Mulch the soil and water less often", desc:"Hold the moisture wisely",
+            fb:"Mulch (dry leaves or straw) reduces evaporation, keeps moisture in the soil and protects the tiny creatures living there. Old farmers' wisdom still works today." },
+          { icon:"💦", name:"Double the watering", desc:"More water = more growth?",
+            fb:"Doubling the water doesn't solve a drought. It drains the source, washes nutrients out of the soil and drowns the roots." }
+        ] },
+      { icon:"🌿", title:"Surprise card — A rare native plant",
+        story:"You discover a rare native plant growing between your agarwood rows.",
+        options:[
+          { icon:"🛡️", name:"Protect it and record it", desc:"It might matter to science",
+            fb:"Native plants are part of a place's identity: they bring helpful insects and strengthen the soil. Your plant might even be a discovery worth recording." },
+          { icon:"🚜", name:"Remove it to expand the farm", desc:"Extra space",
+            fb:"Losing a rare plant is a permanent loss that no extra space can replace. Diversity cannot be bought later." }
+        ] },
+      { icon:"🐦", title:"Surprise card — A bird family",
+        story:"Some birds want to build a nest on your farm.",
+        options:[
+          { icon:"🏠", name:"Put up nest boxes", desc:"Free pest patrol",
+            fb:"Birds eat insects for free and add diversity and birdsong to the farm. The best guard on your farm works without a salary." },
+          { icon:"🙅", name:"Chase them away", desc:"Keep the place tidy",
+            fb:"Without birds the pests multiply, and you will have to buy pesticides. Nature was already working for you!" }
+        ] },
+      { icon:"⚖️", title:"Surprise card — The trader's offer",
+        story:"A trader offers to buy a very large amount, very fast — on condition that you cut at once.",
+        options:[
+          { icon:"✅", name:"Accept… money matters", desc:"A chance that won't come again",
+            fb:"Selling fast in huge amounts pushes you to cut too soon and irrigate too much. Remember: good oud needs time, and a reputation is built with patience." },
+          { icon:"🧾", name:"Refuse and sell certified amounts", desc:"Sustainable oud sells at a higher price",
+            fb:"Certified sustainable oud sells at a higher price under a \"sustainable\" label, and it protects your reputation. Patience here is a smart business decision, not an emotional one." }
+        ] }
+    ],
+    verdicts:{
+      balanced:{ t:"🏆 A farm in perfect balance",
+        d:"You managed the hardest task of all: good oud, living soil, a healthy environment, saved water and steady profit. Look at the farm above — dense green trees and dark, fertile soil. This is the kind of farming that keeps the land safe for the next generation." },
+      deadSoil:{ t:"🧪 Dead soil… and the trees show it",
+        d:"Look at your farm: only a few trees, yellow or bare branches, cracked ground. Soil is not just \"a place\" to plant things — it is alive, full of tiny creatures that break matter down and feed the roots. Once soil is damaged, the results show up years later." },
+      prodHighBioLow:{ t:"💰 High production… an exhausted environment",
+        d:"Your farm produces a lot right now, but you have spent your natural capital: soil, diversity and pollinators. Production that kills the land stops one day — add diversity and biological control." },
+      bioHighProdLow:{ t:"🦋 A healthy environment… weak production",
+        d:"You protected nature beautifully, but a farm also has to earn. Smart mixing, drip irrigation and \"sustainable\" marketing raise profit without costing the environment." },
+      thirsty:{ t:"💧 Warning: your farm is thirsty",
+        d:"You wasted a lot of water. In a country like Oman, every drop counts. Drip irrigation and mulch save 50%–70% of the water, and that changes everything." },
+      lowProfit:{ t:"⚖️ Low profit… but the land is fine",
+        d:"You protected the environment, but the money side is painful. Study your costs: drip irrigation saves water and electricity, and sustainable oud sells at a higher price." },
+      default:{ t:"🌱 A promising farm that needs polish",
+        d:"Your decisions were balanced but not decisive. Try again: mix your planting, use biological control, switch to drip irrigation, and harvest partly while replanting." }
+    },
+    advice:{
+      prod:"Your production is low: mix your planting wisely and avoid cutting everything — a living tree produces more over the long run.",
+      bio:"Your biodiversity is low: add shade trees and flowering plants, and use biological control instead of broad pesticides.",
+      water:"You are losing water: drip irrigation and mulch are the two decisions you can fix right away.",
+      profit:"Your profit is low: sustainable oud sells at a higher price — think about quality and your label, not only quantity.",
+      soil:"Your soil is tired: diversity, biological control, drip irrigation and mulch are what bring life back to soil — and without living soil there is no oud at all."
+    },
+    outcomes:[
+      "I can explain what biodiversity is and why a farm needs it.",
+      "I know why native trees and shade trees matter.",
+      "I understand the difference between flood and drip irrigation.",
+      "I can see how my choices affect soil, water and living creatures.",
+      "I can balance profit with protecting nature.",
+      "I know that oud is a resin that forms after the tree is wounded — not ordinary wood."
+    ],
+    foot:"An educational game for ages 8–14 · Inspired by Oman Vision 2040"
+  }
+};
+
+/* ---------------- 2. STATE ---------------- */
+var lang = "ar";
+var S = {prod:50,bio:50,water:50,profit:50,soil:50,badges:{},choices:[]};
+var queue=[], idx=0, answered=null, lastDeltas=[];
+var farmBuilt=false;
+
+function T(){ return I18N[lang]; }
+function fmt(str, obj){
+  return str.replace(/\{(\w+)\}/g, function(m,k){ return (obj && obj[k]!==undefined) ? obj[k] : m; });
+}
+function clamp(v){ return Math.max(0, Math.min(100, v)); }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t;} return a; }
+
+/* ---------------- 3. METERS ---------------- */
+function renderMeters(){
+  var el = document.getElementById("meters");
+  var M = T().meters;
+  el.innerHTML = M.map(function(m){
+    return '<div class="meter" id="meter-'+m.key+'">'+
+      '<div class="mtop"><span>'+m.icon+' '+m.name+'</span><b id="val-'+m.key+'">'+S[m.key]+'</b></div>'+
+      '<div class="bar"><i id="bar-'+m.key+'" style="width:'+S[m.key]+'%;background:linear-gradient(90deg,'+m.color+','+m.color+'bb)"></i></div>'+
+      '</div>';
+  }).join("");
+}
+function updateMeter(key){
+  var v=document.getElementById("val-"+key); if(v) v.textContent=S[key];
+  var b=document.getElementById("bar-"+key); if(b) b.style.width=S[key]+"%";
+  var m=document.getElementById("meter-"+key);
+  if(m){ m.classList.remove("pulse"); void m.offsetWidth; m.classList.add("pulse"); }
+}
+
+/* ---------------- 4. EFFECTS ---------------- */
+function applyEffect(eff){
+  var d = {};
+  T().meters.forEach(function(m){ d[m.key] = eff[m.key] || 0; });
+  /* Soil health is a derived meter: it follows biodiversity + water efficiency */
+  if(typeof eff.soil === "number"){ d.soil = eff.soil; }
+  else { d.soil = Math.round((eff.bio||0)*0.45 + (eff.water||0)*0.35); }
+
+  var out=[];
+  T().meters.forEach(function(m){
+    if(d[m.key]){ S[m.key]=clamp(S[m.key]+d[m.key]); out.push({key:m.key,d:d[m.key]}); }
+  });
+  out.forEach(function(o){ updateMeter(o.key); });
+  updateFarm();
+  return out;
+}
+
+/* ---------------- 5. FARM SCENE ---------------- */
+var TREE_X = [58,150,242,334,426,514,104];
+var TREE_Y = [306,300,312,297,308,302,320];
+var TREE_S = [1,0.84,1.12,0.78,0.93,0.70,0.62];
+
+var SOIL_BANDS = [
+  {max:24,  sky:["#e8d8ba","#f2e6cf"], ground:"#c2a173", crust:"#a98b5e",
+   canopy:"#9c7233", trunk:"#6d5334", grass:"#bfa06b", chip:"#fdeaea", ink:"#a8261e"},
+  {max:44,  sky:["#eadfc6","#f5edda"], ground:"#c6ae83", crust:"#b09468",
+   canopy:"#b8943c", trunk:"#75593a", grass:"#c0a877", chip:"#fdf3e2", ink:"#a9711a"},
+  {max:59,  sky:["#d9ecf2","#eef6e6"], ground:"#b7ab7a", crust:"#a99a6c",
+   canopy:"#7f9b4a", trunk:"#7a5a3a", grass:"#a3b06c", chip:"#f1f0ea", ink:"#5b6a65"},
+  {max:79,  sky:["#c6e6f5","#e9f6ee"], ground:"#9aa86a", crust:"#8d9b5d",
+   canopy:"#3f8a4f", trunk:"#7d5c3b", grass:"#7fa14e", chip:"#e6f7ef", ink:"#0b6b52"},
+  {max:100, sky:["#b3e2f7","#e4f7ec"], ground:"#8aa564", crust:"#7d9857",
+   canopy:"#12693c", trunk:"#6f5133", grass:"#6d9a45", chip:"#dcf5e6", ink:"#06603a"}
+];
+function bandIndex(v){
+  for(var i=0;i<SOIL_BANDS.length;i++){ if(v<=SOIL_BANDS[i].max) return i; }
+  return SOIL_BANDS.length-1;
+}
+
+function treeMarkup(){
+  var out="";
+  for(var i=0;i<TREE_X.length;i++){
+    out +=
+      '<g transform="translate('+TREE_X[i]+','+TREE_Y[i]+')">'+
+        '<g class="tree" data-t="'+i+'">'+
+          '<path class="trunk" d="M-3.4 0 L-2.2 -58 L2.2 -58 L3.4 0 Z" fill="#7a5a3a"/>'+
+          '<path class="branch" d="M-1.6 -40 L-15 -55 M1.6 -46 L15 -61" stroke="#7a5a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+
+          '<g class="bare" style="opacity:0">'+
+            '<path d="M-2 -56 L-10 -76 M2 -56 L11 -80 M0 -58 L0 -84 M-5 -64 L-13 -70" stroke="#8d6b47" stroke-width="1.5" fill="none" stroke-linecap="round"/>'+
+          '</g>'+
+          '<ellipse class="tcan" data-c="0" cx="0" cy="-70" rx="27" ry="16" fill="#3f8a4f"/>'+
+          '<ellipse class="tcan" data-c="1" cx="-17" cy="-60" rx="18" ry="11" fill="#3f8a4f"/>'+
+          '<ellipse class="tcan" data-c="2" cx="17" cy="-62" rx="18" ry="11" fill="#3f8a4f"/>'+
+          '<ellipse class="tcan" data-c="3" cx="0" cy="-86" rx="16" ry="10" fill="#3f8a4f"/>'+
+        '</g>'+
+      '</g>';
+  }
+  return out;
+}
+function tuftMarkup(){
+  var out="";
+  for(var x=18;x<590;x+=34){
+    var y=300+((x%3)*4);
+    out += '<path class="tuft" d="M'+x+' '+y+' q3 -9 6 -1 M'+x+' '+y+' q-3 -7 -6 -1" stroke="#6d9a45" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  }
+  return out;
+}
+
+function renderFarmHead(){
+  var h=document.getElementById("farmHead");
+  if(!h) return;
+  h.innerHTML = '<strong>'+T().farmHead+'</strong><span class="soilchip" id="soilChip">—</span>';
+}
+
+function buildFarm(){
+  var host=document.getElementById("farmSvg");
+  if(!host) return;
+  host.innerHTML =
+    '<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="farm">'+
+      '<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">'+
+        '<stop id="sky0" offset="0" stop-color="#b3e2f7"/>'+
+        '<stop id="sky1" offset="1" stop-color="#e4f7ec"/></linearGradient></defs>'+
+      '<rect x="0" y="0" width="600" height="340" fill="url(#skyG)"/>'+
+      '<circle id="sun" cx="508" cy="60" r="25" fill="#f5c542" opacity="0.9"/>'+
+      '<g id="fauna" style="opacity:0">'+
+        '<g transform="translate(96,86)"><ellipse cx="-5" cy="0" rx="5" ry="7" fill="#e08b2f"/>'+
+          '<ellipse cx="5" cy="0" rx="5" ry="7" fill="#e08b2f"/></g>'+
+        '<g transform="translate(196,58)"><ellipse cx="-4" cy="0" rx="4" ry="6" fill="#d9a520"/>'+
+          '<ellipse cx="4" cy="0" rx="4" ry="6" fill="#d9a520"/></g>'+
+        '<g transform="translate(318,100)"><ellipse cx="-6" cy="0" rx="6" ry="8" fill="#8b5cf6"/>'+
+          '<ellipse cx="6" cy="0" rx="6" ry="8" fill="#8b5cf6"/></g>'+
+        '<path d="M392 52 q9 -8 18 0" stroke="#3b4a45" stroke-width="2" fill="none"/>'+
+        '<path d="M436 78 q8 -7 16 0" stroke="#3b4a45" stroke-width="2" fill="none"/>'+
+      '</g>'+
+      '<rect id="ground" x="0" y="288" width="600" height="52" fill="#8aa564"/>'+
+      '<rect id="crust" x="0" y="288" width="600" height="11" fill="#7d9857"/>'+
+      '<g id="cracks" style="opacity:0" stroke="#6b5333" stroke-width="1.7" fill="none" stroke-linecap="round">'+
+        '<path d="M36 302 l14 12 l-8 10 l16 8"/>'+
+        '<path d="M148 297 l12 14 l-6 12"/>'+
+        '<path d="M276 303 l16 10 l-10 12 l14 8"/>'+
+        '<path d="M404 299 l12 12 l-8 14"/>'+
+        '<path d="M528 301 l-12 12 l8 12"/>'+
+      '</g>'+
+      '<g id="trees">'+treeMarkup()+'</g>'+
+      '<g id="tufts">'+tuftMarkup()+'</g>'+
+    '</svg>';
+  farmBuilt=true;
+}
+
+function updateFarm(){
+  if(!farmBuilt) return;
+  var bi=bandIndex(S.soil), b=SOIL_BANDS[bi];
+  var s0=document.getElementById("sky0"), s1=document.getElementById("sky1");
+  if(s0) s0.setAttribute("stop-color", b.sky[0]);
+  if(s1) s1.setAttribute("stop-color", b.sky[1]);
+
+  var g=document.getElementById("ground"); if(g) g.setAttribute("fill", b.ground);
+  var c=document.getElementById("crust"); if(c) c.setAttribute("fill", b.crust);
+  var cr=document.getElementById("cracks"); if(cr) cr.style.opacity = (S.soil<40 ? 0.65 : 0);
+  var fa=document.getElementById("fauna"); if(fa) fa.style.opacity = (S.bio>=68 ? 1 : 0);
+  var su=document.getElementById("sun"); if(su) su.setAttribute("opacity", S.soil<30?0.32:0.9);
+
+  var tufts=document.querySelectorAll(".tuft");
+  for(var q=0;q<tufts.length;q++){ tufts[q].setAttribute("stroke", b.grass); }
+
+  var visible = S.soil<25 ? 3 : S.soil<45 ? 4 : S.soil<60 ? 5 : S.soil<80 ? 6 : 7;
+  var stations = Math.max(1, queue.length-2);
+  var grow = 0.60 + 0.40*Math.min(1, idx/stations);
+
+  var trees=document.querySelectorAll(".tree");
+  for(var i=0;i<trees.length;i++){
+    var t=trees[i], on = i<visible;
+    t.style.opacity = on ? 1 : 0;
+    var sc = TREE_S[i]*grow*(0.80+0.20*(S.soil/100));
+    t.style.transform = "scale("+(on?sc:sc*0.4).toFixed(3)+")";
+
+    var cans=t.querySelectorAll(".tcan");
+    for(var k=0;k<cans.length;k++){
+      var part=parseInt(cans[k].getAttribute("data-c"),10);
+      var hide = (S.soil<40 && part!==0) || (S.soil<22 && part===3);
+      cans[k].style.opacity = hide ? 0 : 1;
+      cans[k].setAttribute("fill", b.canopy);
+    }
+    var trunk=t.querySelector(".trunk"); if(trunk) trunk.setAttribute("fill", b.trunk);
+    var br=t.querySelector(".branch"); if(br) br.setAttribute("stroke", b.trunk);
+    var bare=t.querySelector(".bare"); if(bare) bare.style.opacity = (S.soil<35 ? 1 : 0);
+  }
+
+  var chip=document.getElementById("soilChip");
+  if(chip){
+    chip.textContent = fmt(T().soilChip, {v:S.soil, label:T().bands[bi]});
+    chip.style.background = b.chip;
+    chip.style.color = b.ink;
+  }
+}
+
+/* ---------------- 6. BADGES + TOAST ---------------- */
+function checkBadges(){
+  T().badges.forEach(function(b){
+    if(S.badges[b.id]) return;
+    var ok = (b.id==="bio" && S.bio>=78) ||
+             (b.id==="water" && S.water>=75) ||
+             (b.id==="sustain" && S.bio>=70 && S.water>=70 && S.prod>=55) ||
+             (b.id==="pro" && S.prod>=75) ||
+             (b.id==="soil" && S.soil>=85);
+    if(ok){ S.badges[b.id]=true; toast(fmt(T().badgeToast,{name:b.name})); }
+  });
+}
+function toast(msg){
+  var t=document.getElementById("toast"), inner=document.getElementById("toastInner");
+  inner.textContent=msg; t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t=setTimeout(function(){ t.classList.remove("show"); }, 2900);
+}
+
+/* ---------------- 7. QUEUE ---------------- */
+function buildQueue(){
+  /* store INDEXES, not text — so switching language never reshuffles the round */
+  var pool=[];
+  for(var i=0;i<T().surprises.length;i++){ pool.push(i); }
+  shuffle(pool);
+  return [
+    {type:"intro"},
+    {type:"level", i:0},
+    {type:"level", i:1},
+    {type:"surprise", i:pool[0]},
+    {type:"level", i:2},
+    {type:"surprise", i:pool[1]},
+    {type:"level", i:3},
+    {type:"surprise", i:pool[2]},
+    {type:"level", i:4},
+    {type:"result"}
+  ];
+}
+
+function sceneData(sc){
+  if(!sc) return null;
+  if(sc.type==="level") return T().levels[sc.i];
+  if(sc.type==="surprise") return T().surprises[sc.i];
+  return null;
+}
+
+/* Effect values live OUTSIDE the language dictionaries: they are numbers,
+   identical in both languages, and keyed by scene + option index. */
+var EFF_LEVELS = [
+  [{prod:20,bio:-25,profit:15,water:-5},{prod:10,bio:10,profit:5,water:0},{prod:-5,bio:25,profit:-10,water:5}],
+  [{prod:15,bio:-20,water:-5,profit:10},{prod:10,bio:20,water:5,profit:-5}],
+  [{prod:10,bio:-25,water:-10,profit:5},{prod:5,bio:25,water:5,profit:-8}],
+  [{water:-25,prod:5,profit:5,bio:-5},{water:35,prod:8,profit:-5,bio:5}],
+  [{profit:25,prod:20,bio:-25,water:-5},{prod:10,bio:10,water:5,profit:10}]
+];
+var EFF_SURPRISES = [
+  [{water:10,bio:5,prod:5,profit:-8},{water:-10,bio:-10,prod:-12,profit:0}],
+  [{bio:15,prod:8,profit:-3,water:0},{bio:-18,prod:-5,profit:0,water:0}],
+  [{water:20,bio:8,prod:5,profit:-3},{water:-20,bio:-5,profit:-8,prod:0}],
+  [{bio:15,prod:0,profit:-2,water:3},{prod:8,bio:-15,profit:5,water:-3}],
+  [{bio:12,prod:5,profit:3,water:0},{bio:-10,prod:-8,profit:0,water:0}],
+  [{profit:20,prod:15,bio:-12,water:-8},{profit:8,bio:12,prod:-5,water:0}]
+];
+function effectFor(sc, i){
+  var tab = (sc.type==="surprise") ? EFF_SURPRISES : EFF_LEVELS;
+  return (tab[sc.i] && tab[sc.i][i]) ? tab[sc.i][i] : {};
+}
+
+/* ---------------- 8. RENDER ---------------- */
+function render(){
+  var scene = queue[idx];
+  var label = document.getElementById("stepLabel");
+  var totalStations = queue.length-2;
+
+  if(scene.type==="intro"){
+    label.textContent = T().stepStart;
+    var t=T();
+    document.getElementById("stage").innerHTML =
+      '<div class="card">'+
+        '<div class="big-emoji">🌱🪵🦋</div>'+
+        '<h2 class="title">'+t.introTitle+'</h2>'+
+        '<p class="lede">'+t.introLede+'</p>'+
+        '<ul class="goals">'+
+          '<li>🪵 <span>'+t.goalProd+'</span></li>'+
+          '<li>🦋 <span>'+t.goalBio+'</span></li>'+
+          '<li>💧 <span>'+t.goalWater+'</span></li>'+
+          '<li>💰 <span>'+t.goalProfit+'</span></li>'+
+          '<li>🧪 <span>'+t.goalSoil+'</span></li>'+
+        '</ul>'+
+        '<p class="lede">'+t.introLede2+'</p>'+
+        '<div class="center"><button class="btn primary" data-act="start">'+t.start+'</button></div>'+
+      '</div>';
+    return;
+  }
+
+  if(scene.type==="result"){ label.textContent = T().stepResult; renderResult(); return; }
+
+  label.textContent = fmt(T().station, {n:idx, t:totalStations});
+  var d = sceneData(scene);
+  var chip = scene.type==="surprise" ? T().chipSurprise : T().chipDecision;
+  document.getElementById("stage").innerHTML =
+    '<div class="card">'+
+      '<div class="scene-head"><span class="chip">'+chip+'</span><h2>'+d.icon+" "+d.title+'</h2></div>'+
+      '<p class="story">'+d.story+'</p>'+
+      '<div class="options" id="opts">'+
+        d.options.map(function(o,i){
+          return '<button class="opt" data-act="choose" data-i="'+i+'">'+
+            '<span class="opt-icon">'+o.icon+'</span>'+
+            '<span class="opt-body"><b>'+o.name+'</b><small>'+o.desc+'</small></span>'+
+          '</button>';
+        }).join("")+
+      '</div>'+
+      '<div class="fb" id="fb" hidden></div>'+
+    '</div>';
+
+  if(answered!==null) showFeedback(answered, lastDeltas);
+}
+
+function showFeedback(i, deltas){
+  var scene=queue[idx], opt=sceneData(scene).options[i];
+  var btns=document.querySelectorAll(".opt");
+  for(var j=0;j<btns.length;j++){
+    btns[j].disabled=true;
+    btns[j].classList.add(j===i?"chosen":"dim");
+  }
+  var chips = deltas.length ? deltas.map(function(o){
+    var m = T().meters.filter(function(x){return x.key===o.key;})[0];
+    return '<span class="delta '+(o.d>=0?"up":"down")+'">'+(o.d>0?"+":"")+o.d+" "+m.icon+" "+m.name+'</span>';
+  }).join("") : '<span class="delta">—</span>';
+
+  var fb=document.getElementById("fb");
+  if(!fb) return;
+  fb.hidden=false;
+  fb.innerHTML =
+    '<div class="fb-deltas">'+chips+'</div>'+
+    '<p class="fb-text">'+opt.fb+'</p>'+
+    '<div class="center"><button class="btn primary" data-act="next">'+T().next+' <span class="arw">➜</span></button></div>';
+}
+
+function choose(i){
+  if(answered!==null) return;
+  var scene=queue[idx], opt=sceneData(scene).options[i];
+  lastDeltas = applyEffect(effectFor(scene, i));
+  answered = i;
+  showFeedback(i, lastDeltas);
+  checkBadges();
+  S.choices.push({title:sceneData(scene).title, choice:opt.name});
+}
+
+function next(){
+  if(idx < queue.length-1){ idx++; answered=null; lastDeltas=[]; render(); }
+}
+
+/* ---------------- 9. RESULT ---------------- */
+function renderResult(){
+  var t=T();
+  var total = S.prod+S.bio+S.water+S.profit+S.soil;
+  var avg = Math.round(total/5);
+  var stars = Math.max(1, Math.min(5, Math.round(avg/20)));
+  var starStr = "";
+  for(var i=0;i<5;i++) starStr += (i<stars?"⭐":"☆");
+
+  var v = verdict();
+
+  var weakestKey = ["prod","bio","water","profit","soil"].sort(function(a,b){return S[a]-S[b];})[0];
+  var advice = t.advice[weakestKey];
+
+  var badgesHtml = t.badges.map(function(b){
+    var on=!!S.badges[b.id];
+    return '<div class="badge '+(on?"on":"")+'"><span class="bi">'+(on?b.icon:"🔒")+'</span>'+
+      '<span>'+b.name+'<small>'+(on?t.earned:b.hint)+'</small></span></div>';
+  }).join("");
+
+  document.getElementById("stage").innerHTML =
+    '<div class="card">'+
+      '<div class="score-ring" style="--p:'+avg+'%"><div><span>'+avg+'</span><small>'+t.outOf+'</small></div></div>'+
+      '<div class="stars">'+starStr+'</div>'+
+      '<p class="total-line">'+fmt(t.total,{n:total})+'</p>'+
+      '<div class="verdict"><h3>'+v.t+'</h3><p>'+v.d+'</p></div>'+
+      '<h4 class="section">'+t.adviceTitle+'</h4>'+
+      '<p class="lede" style="font-size:.92rem">'+advice+'</p>'+
+      '<h4 class="section">'+t.badgesTitle+'</h4>'+
+      '<div class="badges">'+badgesHtml+'</div>'+
+      '<h4 class="section">'+t.learnedTitle+'</h4>'+
+      '<ul class="goals">'+ t.outcomes.map(function(o){return '<li>✅ <span>'+o+'</span></li>';}).join("") +'</ul>'+
+      '<div class="center"><button class="btn primary" data-act="restart">'+t.playAgain+'</button></div>'+
+    '</div>';
+}
+
+function verdict(){
+  var p=S.prod, b=S.bio, w=S.water, $=S.profit, so=S.soil, V=T().verdicts;
+  if(b>=75 && w>=70 && p>=70 && so>=70) return V.balanced;
+  if(so<35) return V.deadSoil;
+  if(p>=75 && b<60) return V.prodHighBioLow;
+  if(b>=80 && p<55) return V.bioHighProdLow;
+  if(w<50) return V.thirsty;
+  if($<40) return V.lowProfit;
+  return V.default;
+}
+
+/* ---------------- 10. LANGUAGE ---------------- */
+function applyChrome(){
+  var t=T();
+  document.getElementById("docTitle").textContent = t.docTitle;
+  document.title = t.docTitle;
+  document.getElementById("brandTitle").textContent = t.brandTitle;
+  document.getElementById("brandTag").textContent = t.brandTag;
+  document.getElementById("foot").textContent = t.foot;
+  document.documentElement.lang = (lang==="ar" ? "ar" : "en");
+  document.documentElement.dir  = (lang==="ar" ? "rtl" : "ltr");
+  document.getElementById("btnAr").classList.toggle("active", lang==="ar");
+  document.getElementById("btnEn").classList.toggle("active", lang==="en");
+}
+
+function setLang(l){
+  if(l!=="ar" && l!=="en") l="ar";
+  lang=l;
+  try{ localStorage.setItem("oudFarmLang", l); }catch(e){}
+  applyChrome();
+  /* the queue holds indexes, so the same round simply re-renders in the new language.
+     Scores, station, answered choice and feedback are all preserved. */
+  renderMeters();
+  if(!farmBuilt){ buildFarm(); renderFarmHead(); } else { renderFarmHead(); }
+  updateFarm();
+  render();
+}
+
+/* ---------------- 11. START ---------------- */
+function begin(){
+  S={prod:50,bio:50,water:50,profit:50,soil:50,badges:{},choices:[]};
+  /* clear old badge flags (they are stored per language id, same ids) */
+  S.badges={};
+  queue=buildQueue(); idx=0; answered=null; lastDeltas=[];
+  renderMeters();
+  if(!farmBuilt){ buildFarm(); renderFarmHead(); } else { renderFarmHead(); }
+  updateFarm();
+  render();
+}
+
+document.addEventListener("click", function(e){
+  var sw = e.target.closest ? e.target.closest("[data-lang]") : null;
+  if(sw){ setLang(sw.getAttribute("data-lang")); return; }
+  var t = e.target.closest ? e.target.closest("[data-act]") : null;
+  if(!t) return;
+  var act=t.getAttribute("data-act");
+  if(act==="start"){ idx=1; answered=null; render(); }
+  else if(act==="restart"){ begin(); }
+  else if(act==="choose"){ choose(parseInt(t.getAttribute("data-i"),10)); }
+  else if(act==="next"){ next(); }
+});
+
+/* init */
+(function init(){
+  var saved="ar";
+  /* ?lang=en / ?lang=ar lets a teacher link straight to a language */
+  var qs="";
+  try{ qs = (window.location.search||""); }catch(e){}
+  var m = qs.match(/[?&]lang=(ar|en)/i);
+  if(m){ saved = m[1].toLowerCase(); }
+  else { try{ saved = localStorage.getItem("oudFarmLang") || "ar"; }catch(e){} }
+  lang = (saved==="en") ? "en" : "ar";
+  applyChrome();
+  begin();
+})();
+
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
